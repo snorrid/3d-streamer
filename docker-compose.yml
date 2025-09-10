@@ -1,0 +1,12 @@
+version: "3.8"
+services:
+  streamer:
+    build: .
+    ports:
+      - "8080:8080"
+    devices:
+      - "/dev/video0:/dev/video0"
+      - "/dev/dri:/dev/dri"
+    volumes:
+      - ./hls:/app/hls
+    restart: unless-stopped
